@@ -4,25 +4,29 @@ Uses a timestamp to see, if a time period has elapsed. Can be restartet.
 
 `include <SimpleDelay.h>`
 
-`CSimpleDelay(2000);`
+`CSimpleDelay();`
 
-or
-
-`CSimpleDelay oDelay = new CSimpleDelay(2000,false);`
+`CSimpleDelay(2000,true);`
 
 ### Members
 
-#### CSimpleDelay(unsigned long ulMillis, bool bStart)
+#### CSimpleDelay(unsigned long ulDelayMillis, bool bStartNow)
 | Argument | Value | Meaning
 |:-- |:-- |:--
-|ulMillies | unsigned long | milliseconds for the delay to wait until it becomes done..
-|bStart| bool | starts immediately the time - otherwise the starttime will become 0,
+|ulDelayMillis | unsigned long | milliseconds for the delay to wait until it becomes done..
+|bStartNow| bool (optional) | starts immediately the time - otherwise the starttime will become 0,
 
 #### bool isDone()
-Returns:
+Asks the timer if the time has expired.
+
+Returns (bool):
 - true, when the timer has expired, the delay time is reached,
 - false, when you have still to wait
 
+#### void reset()
+Reset / Stops the time by setting Start AND Delay to 0.
+
+ 
 
  
 | Argument | Value | Meaning
