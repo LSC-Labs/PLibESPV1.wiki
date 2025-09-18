@@ -1,6 +1,7 @@
-PLibESPV1 Documentation
+# PLibESPV1 Documentation
 
+[Home](Home)
 
 ## Functions
 
-[SimpleDelay](SimpleDelay)
+[Simple Delay](SimpleDelay)
