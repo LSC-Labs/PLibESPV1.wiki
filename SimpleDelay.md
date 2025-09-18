@@ -77,6 +77,8 @@ Returns an unsigned long value.
 - Otherwise it is the time to the delay timer finished in milliseconds.
 
 ***
+#### void printDiag()
+Prints Diag information to the serial bus for debugging purposes.
 
 ### Preprocessor Macros
 The following preprocessor macros can be used to control this implementation
