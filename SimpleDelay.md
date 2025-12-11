@@ -7,6 +7,7 @@ Uses a timestamp to see, if a time period has elapsed - does not block the proce
 `include <SimpleDelay.h>`
 
 `CSimpleDelay oDelay1 = CSimpleDelay();`
+
 `CSimpleDelay oDelay2 = CSimpleDelay(2000,true);`
 
 
