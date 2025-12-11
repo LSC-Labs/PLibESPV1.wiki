@@ -4,11 +4,12 @@ Uses a timestamp to see, if a time period has elapsed - does not block the proce
 
 ### Sample
 
-`include <SimpleDelay.h>`
+```
+include <SimpleDelay.h>
 
-`CSimpleDelay oDelay1 = CSimpleDelay();`
-
-`CSimpleDelay oDelay2 = CSimpleDelay(2000,true);`
+CSimpleDelay oDelay1 = CSimpleDelay();            // Creates an instance with default - starts immediately
+CSimpleDelay oDelay2 = CSimpleDelay(2000,true);   // Creates an instance with time and starts it immediately
+```
 
 
 
@@ -18,8 +19,8 @@ Uses a timestamp to see, if a time period has elapsed - does not block the proce
 Creates the object
 | Argument | Value | Meaning
 |:-- |:-- |:--
-|ulDelayMillis | unsigned long (optional) | milliseconds for the delay to wait until it becomes done. If not specified, the time is stopped.
-|bStartNow| bool (optional - default = true) | starts immediately the time - otherwise the time is inactive.
+|ulDelayMillis | unsigned long (optional) | milliseconds for the delay to wait until it becomes done. If not specified, the timer is stopped.
+|bStartNow| bool (optional - default = true) | true == starts immediately the timer, false == the timer becomes inactive.
 
 ### Members
 ***
@@ -29,7 +30,7 @@ Starts the timer again, if defined with a new time.
 | Argument | Value | Meaning
 |:-- |:-- |:--
 |ulDelayMillis | unsigned long (optional) | milliseconds for the delay to wait until it becomes done. If 0, the previous delay time stays in place, otherwise this is the new delay time.
-|bStartNow| bool (optional - default = true) | starts immediately the time - otherwise the delay becomes inactive.
+|bStartNow| bool (optional - default = true) | starts immediately the timer - otherwise the timer will be inactive.
 
 ***
 
