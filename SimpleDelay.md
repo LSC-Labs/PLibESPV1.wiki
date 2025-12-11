@@ -2,20 +2,17 @@
 Eases the handling of delays and timers for modules or functions running in loops.
 Uses a timestamp to see, if a time period has elapsed - does not block the processing.
 
-### Needed Includes
+### Sample
 
 `include <SimpleDelay.h>`
 
-### Create an instance
+`CSimpleDelay oDelay1 = CSimpleDelay();`
+`CSimpleDelay oDelay2 = CSimpleDelay(2000,true);`
 
-`CSimpleDelay();`
 
-`CSimpleDelay(2000,true);`
-
-### Members
 
 ***
-
+### Constructor
 #### CSimpleDelay(unsigned long ulDelayMillis, bool bStartNow)
 Creates the object
 | Argument | Value | Meaning
@@ -23,7 +20,7 @@ Creates the object
 |ulDelayMillis | unsigned long (optional) | milliseconds for the delay to wait until it becomes done. If not specified, the time is stopped.
 |bStartNow| bool (optional - default = true) | starts immediately the time - otherwise the time is inactive.
 
-
+### Members
 ***
 
 #### start(unsigned long ulDelayMillis, bool bStartNow)
