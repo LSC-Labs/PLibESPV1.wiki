@@ -25,7 +25,7 @@ Creates the object
 ### Members
 ***
 
-#### start(unsigned long ulDelayMillis, bool bStartNow)
+#### void start(unsigned long ulDelayMillis, bool bStartNow)
 Starts the timer again, if defined with a new time.
 | Argument | Value | Meaning
 |:-- |:-- |:--
