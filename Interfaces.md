@@ -1,4 +1,3 @@
-# Interfaces
 A module has to implement the interface needed if it was to participate of the global functionalities.
 
 - Status of an module. This can be shown on a web frontend or is sent to a message broker or status database
