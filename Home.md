@@ -4,16 +4,25 @@ Simple Helper And Runtime For Smart (ESP) Devices!
 To ease the development of smart devices, based on ESP and Arduino, this library helps to concentrate on your functionality and offers you a bunch of modules for the web frontend and on the device itself.
 
 ## Architecture
-The principle is, that a device needs modules, like the WiFi or a MQTT to run your application.
-As all of this modules have nearly the same requirements, this framework offers these functionality in a standard way, so you don't have
-to worry about how to store or read configuration or to offer your status to global objects.
-Each functionality is covered in "Modules" and managed by the framework.
+In principle a device needs **modules**, like the WiFi or a MQTT to run your application.
+As all of this modules have mostly the same requirements and framework offers them in a standard way. 
+- Status
+- Configuration
+- Communication with other modules
+You don't have
+to worry about how handle them, the library supports you with defaults and standard interfaces.
+
+## General Library
+The runtime supports you with security functions, handle JSON (Arduino JSON) object and helps you with debugging macros and other functions.
+Each functionality is encapsulated in "Modules" (Standards and your own modules) and they are managed by the framework.
+
+## Function Modules
 
 Each module consists of two (optional) main parts:
-- A frontend to configure or show the status of your module
-- A runtime on the device, that handles the functionality.
+- A html frontend page to configure or show the status of your module.
+- A runtime part on the device, that handles functionality.
 
-### Frontend
+### Module Frontend Support
 The frontend is a html partial page for your functionality and offers:
 - Usage your element id's without conflicting with other module pages.
 - Coding the page in html / javascript without touching the main html logic.
@@ -27,11 +36,12 @@ The frontend is a html partial page for your functionality and offers:
 - Availability of standard components like save button (with auth).
 - Subset of Bootstrap css with optimized space usage.
 
-### Runtime
-- C++ Interface to read configuration
-- C++ Interface to write configuration
-- C++ Interface to offer the current status
+### Module Runtime Support
+- Interface to read configuration
+- Interface to write configuration
+- Interface to offer the current status
 - Message bus to get information from standard modules
+
 
 
 
