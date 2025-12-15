@@ -4,18 +4,18 @@ A module has to implement the interface needed if it was to participate of the g
 - Configuration of an module. This is used to store or read the current configuration like the used wlan ssid. 
 - Messaging to receive messages from other modules.
 
-## IConfigHandler
+### IConfigHandler
 Has to be implemented when you want to participate from the global config load sequence at boot time, a user config restore, to persistant save the configuration of the module in the memory or for a user backup job.
 
 To enable this interface, you have to implement 2 functions
-### ✔ `void writeConfigTo(JsonObject &node, bool hideCritical)`
+#### void writeConfigTo(JsonObject &node, bool hideCritical)
 You have to write your configuration into the JSON object
-#### JsonObject &node
+##### JsonObject &node
  - A JsonObject, where you can write your configuration - see Arduino JSON
-#### bool hideCritical
+##### bool hideCritical
  - true/false. If true do not write critical information like passwords into the object, it will be used in public context. If false, you have to store your sensitive information, the result will be used i.E. for backup purposes and the user will be informed to take care about this.
 
-### ✔ `void readConfigFrom(JsonObject &root)`
+#### ✔ `void readConfigFrom(JsonObject &root)`
 You can read your configuration from the JSON object and use it for further processing in your module
 #### JsonObject &node
  - A JsonObject, from where you can pick up your configuration - see Arduino JSON.
