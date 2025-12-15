@@ -1,4 +1,4 @@
-## SimpleDelay
+## CSimpleDelay
 Eases the handling of delays and timers for modules or functions running in loops.
 Uses a timestamp to see, if a time period has elapsed - does not block the processing.
 
