@@ -1,8 +1,9 @@
-A module has to implement the interface needed if it was to participate of the global functionalities.
+## Interfaces
+The runtime offers interfaces...
 
-- Status of an module. This can be shown on a web frontend or is sent to a message broker or status database
-- Configuration of an module. This is used to store or read the current configuration like the used wlan ssid. 
-- Messaging to receive messages from other modules.
+- Status of an module, to be shown on a web frontend, the message broker or a status database
+- Configuration of an module, used to store or read the current configuration like wlan access credentials. 
+- to a messaging service, used to communicate with other modules.
 
 ### IConfigHandler
 Has to be implemented when you want to participate from the global config load sequence at boot time, a user config restore, to persistant save the configuration of the module in the memory or for a user backup job.
