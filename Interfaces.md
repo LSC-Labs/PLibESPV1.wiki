@@ -1,30 +1,38 @@
 ## Interfaces
-The runtime offers interfaces...
+The runtime offers interfaces to ease the development of your modules...
 
-- Status of an module, to be shown on a web frontend, the message broker or a status database
-- Configuration of an module, used to store or read the current configuration like wlan access credentials. 
-- to a messaging service, used to communicate with other modules.
+* [IConfigHandler](#iconfighandler) - Read and Write the configuration of your module
+* [IStatusHandler](#istatushandler) - Report the status of your module
+* [IMessageEventReceiver](#imessageeventreceiver) - Receive message from other components and modules 
+
+***
 
 ### IConfigHandler
-Has to be implemented when you want to participate from the global config load sequence at boot time, a user config restore, to persistant save the configuration of the module in the memory or for a user backup job.
 
-To enable this interface, you have to implement 2 functions
+> Implemented when you want to participate from the global config load sequence at boot time, a user config restore, to persistant save the configuration of the module in the memory or for a user backup job.
+##
 #### void writeConfigTo(JsonObject &node, bool hideCritical)
-You have to write your configuration into the JSON object
-##### JsonObject &node
- - A JsonObject, where you can write your configuration - see Arduino JSON
-##### bool hideCritical
- - true/false. If true do not write critical information like passwords into the object, it will be used in public context. If false, you have to store your sensitive information, the result will be used i.E. for backup purposes and the user will be informed to take care about this.
+> write the configuration of the module
 
-#### ✔ `void readConfigFrom(JsonObject &root)`
-You can read your configuration from the JSON object and use it for further processing in your module
-#### JsonObject &node
- - A JsonObject, from where you can pick up your configuration - see Arduino JSON.
+|argument|type|description
+|-- |-- |--
+|node | JsonObject | Write your configuration data in this object (Arduino JSON)
+|hideCritical | bool | If true, do not write critical information like passwords into the object, use placeholder instead. The date will be used in public context. If false, you have to store your sensitive information, the result will be used i.E. for backup purposes and the user will be informed to take care about this.
+
+#### void readConfigFrom(JsonObject &root)
+
+> Read the configuration date from the JSON object and use it for further processing in your module
+
+|argument|type|description
+|-- |-- |--
+|node | JsonObject | Write your configuration data in this object (Arduino JSON)
+
 ### Hints:
-- Check if the JSON Object contains the expected information and only to set, if available. If not use a default value (!).
-To ease, you can use the library function **`LSC::setValue()`** functions from `<LSCUtils.h>` which will only set the value if available.
-- For sensitive data like passwords, use a placeholder instead of the real value, if you get the flag `hideCritical`.
-Check at the read sequence, if the sensitive value is the defined placeHolder and if yes ignore it. This is the case if the password requested from the frontend (hideCritical == true) and it is not changed by the user. In this case, the password will be still the placeholder token.
+- Only store a value, if it is available in the JSON Object. Otherwise leave it unchanged.
+To ease, you can use the library function **`LSC::setValue()`** functions from **`<LSCUtils.h>`**.
+- If the flag `hideCrital` is true, use a placeholder for sensitive information like passwords instead of the real value.
+At the read sequence check if the sensitive value is your placeHolder and if yes ignore it.
+
 
 ### How to use:
 
@@ -42,21 +50,32 @@ public:
          ledName = o["name"] | "";
          ledPassword = o["password"] | "";
     } 
-};```
+};
+```
+
+***
+### IStatusHandler
+
+> You can implement this interface if your module offers status information.
+>
+> If you are using the message broker module, the status will be requested on a regular time by this module and will be sent to the message broker service. Also the web frontend or an REST API will request the status via this inerface.
+##
+
+### void writeStatusTo(JsonObject &oStatusNode)
+> Write your status into the JSON Object
+
+|argument|type|description
+|-- |-- |--
+|node | JsonObject | Write your status info in this object (Arduino JSON)
 
 
-## IStatusHandler
-Has to be implemented when you want to offer module status.
-
-This is used to send the status via a message broker or to a database and also to be able to display the status on Rest API's or a web frontend.
-
-### ✔ `void writeStatusTo(JsonObject &oStatusNode)`
-Write your status into the JSON Object
 ### Hints:
 - never write sensitive information into the status (!)
+
 ### How to use:
 
-```class CLEDController : public IStatusHandler { 
+```
+class CLEDController : public IStatusHandler { 
 public:     
 	String ledName;     
 	String ledStatus;      
@@ -65,7 +84,8 @@ public:
 	    o["name"] = ledName;
 	    o["status"] = ledStatus;
     }
-};```
+};
+```
 
 
 
