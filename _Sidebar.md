@@ -2,9 +2,8 @@
 
 [Home](Home)
 
-## Interfaces
 [Interfaces](Interfaces)
 
-## Functions
+## Runtime Function / Classes
 
 [Simple Delay](SimpleDelay)
