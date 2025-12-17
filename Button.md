@@ -1,6 +1,6 @@
 ## CButton
 
-> The button class is based on [CInputPinController](InputPinController#CInputPinController) and has some features to support buttons:
+> The button class is based on [CInputPinController](PinController#CInputPinController) and has some features to support buttons:
 - Debouncing function - adjustable
 - Query the logical button state (on/off)
 - Interrupt support - No polling necessary when using interrupts
