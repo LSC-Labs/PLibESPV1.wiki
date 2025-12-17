@@ -5,5 +5,5 @@
 [Interfaces](Interfaces)
 
 ## Runtime Function / Classes
-
-[Simple Delay](SimpleDelay)
+[Pin Controller](PinController) - Input/Output pin controls
+[Simple Delay](SimpleDelay) - Delay counter
