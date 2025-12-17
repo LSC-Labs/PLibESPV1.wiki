@@ -11,7 +11,8 @@ The input pin controller has no constructor and no operator, it is the base for 
 
 
 ### CInputPinController
-Input data control.
+> Input data control.
+
 #### Sample
 ```
 include <InputPinController.h>
@@ -21,10 +22,18 @@ CInputPinController oIn2 = CInputPinController(2,true,true);
 ```
 
 #### Constructor(s)
-CInputPinController()
-CInputPinController(int nPin, bool bLowLevelIsOn, bool bWithPullUpOrDown)
+`CInputPinController()`
+> Creates the instance with defaults. You have to call setup(...) later to initialize the pin
 
+`CInputPinController(int nPin, bool bLowLevelIsOn = true, bool bWithPullUpOrDown = false)`
+> Creates the instance and initializes the pin immediately.
 
+|argument|type|description
+|-- |-- |--
+|nPin | int| Number of the pin
+|bLowLevelIsOn | bool | If true, low level will be handled as logical ON
+|bWithPullUpOrDown | bool | If true, the internal pull up / down should be used
 
 
 #### Members
+`void setup(int nPin, bool bLowLevelIsOn, bool bWithPullUpOrDown)
