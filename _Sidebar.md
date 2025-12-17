@@ -4,5 +4,6 @@
 - [Interfaces](Interfaces)
 
 ## Runtime Function / Classes
-- [Pin Controller](PinController) - Input/Output pin controls
+- [Button](Button) - Button control
+- [Pin Controller](PinController) - Input/Output pin control
 - [Simple Delay](SimpleDelay) - Delay counter
