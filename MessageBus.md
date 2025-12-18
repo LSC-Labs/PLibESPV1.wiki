@@ -28,5 +28,5 @@
 ### React on a message
 - Check the message id and process if the message is in your scope otherwise ignore the message.
 - If a message is sent from a interrupt handler, don't wast time (i.E. when a button is pressed). In this case store the status and make an own `dispatch()` function to operate on the result, like sending data to a message broker or a database.
-- Tell the message handler, if you are satisfied, you want to break down the communication, or you need a call back after finishing.
+- Tell the message handler if you are satisfied, you want to break down the communication or you need a call back after finishing.
 
