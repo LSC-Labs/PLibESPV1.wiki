@@ -3,6 +3,7 @@
 - [Home](Home)
 - [The message bus](MessageBus)
 - [Interfaces](Interfaces)
+-> [IConfigHandler](Interfaces#iconfighandler)
 
 ## Runtime Function / Classes
 - [Button](Button) - Button control
