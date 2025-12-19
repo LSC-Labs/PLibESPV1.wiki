@@ -5,3 +5,55 @@
 
 CFS oFS();
 ```
+
+### Constructor
+`CFS()`
+> Creates an instance to access the filesystem. 
+> You can create multiple instances of this class, the first one will open the filesystem.
+
+### Members
+`FS getBaseFS()`
+> returns LittleFS - the base filesystem. Use this function to ensure you get the right filesystem, even if it changes.
+***
+
+`void writeStatusTo(JsonObject &oNode)`
+> Is part of the `IStatusHandler` framework interface.
+> Call to get status information of the filesystem.
+***
+
+`size_t getTotalBytes()`
+> returns the total bytes of the file system.
+***
+
+`size_t getUsedBytes()`
+> returns the used bytes of the file system.
+***
+
+- `bool fileExists(const char *pszFileName)`
+- `bool fileExists(String &strFileName)`
+> returns true, if the file exists, otherwise false.
+***
+
+- `void deleteFile(const char *pszFileName)`
+- `void deleteFile(String &strFileName)`
+> if the file exists, it will be deleted.
+***
+
+- `size_t getFileSize(const char *pszFileName)`
+- `size_t getFileSize(String &strFileName)`
+> Gets ths size of the file. If it does not exist, the file size is -1.
+***
+
+`String getFileList(const char *pszPath)`
+> get the list of files in a String. The content is formated as a JSON array, so you can parse it with ArduinoJSON.
+- "t" is the type of entry, either "F", "D" or "-" (File/Directory,unknown)
+- "s" is the size of the entry.
+- "n" is the file name.
+***
+
+`bool getFileList(JsonDocument &oDoc, const char *pszPath)`
+> writes the list of files into the json document - see `getFileList(const char *pszPath)` above.
+
+
+
+
