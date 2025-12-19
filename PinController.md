@@ -1,9 +1,9 @@
 ## PinController
 To control a pin at the device, there are several classes in place
 
-[CPinController](#cpincontroller) - the base class for pin control
-[CInputPinController](#cinputpincontroller) - a input pin controller
-[COutputPinController](#coutputpincontroller) - a output pin controller
+- [CPinController](#cpincontroller) - the base class for pin control
+- [CInputPinController](#cinputpincontroller) - a input pin controller
+- [COutputPinController](#coutputpincontroller) - a output pin controller
 
 
 ### CPinController
