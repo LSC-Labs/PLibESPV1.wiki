@@ -53,6 +53,24 @@ CFS oFS();
 
 `bool getFileList(JsonDocument &oDoc, const char *pszPath)`
 > writes the list of files into the json document - see `getFileList(const char *pszPath)` above.
+***
+
+`size_t loadFileToBuffer(const char* strFileName, std::unique_ptr<char[]> &pData)`
+> loads a file into the buffer pData and returns the size of the file.
+***
+
+`bool loadFileToString(const char* strFileName, String &strData)`
+> loads a file into the string strData and returns true when the file was loaded, or false if the file could not be found.
+***
+
+- `bool saveJsonContentToFile(const char* pszFileName, JsonDocument &oDoc)`
+- `bool saveJsonContentToFile(const char* pszFileName, JsonObject &oDoc)`
+> writes the json document oDoc to the file given in pszFileName. Returns true if successfully written.
+***
+
+- `bool loadJsonContentFromFile(const char* strFileName, JsonDocument &oDoc)`
+> loads the file 'pszFileName' into the json document 'oDoc'. Returns true if successfully written.
+***
 
 
 
