@@ -37,16 +37,15 @@ CButton(int nPin, bool bLowLevelIsOn = false, bool bUsePullUpDown = true)
 ### Members
 `void startMonitoring()`
 > Starts the monitoring of the button with an interrupt handler. The button will send messages on the registered message bus.
-
 ***
+
 `void stopMonitoring()`
 > Stops the monitoring and deregisters the interrupt handler. No further messages will be sent.
-
 ***
+
 `bool isPressed()`
 > While polling (in the main loop) or requesting the status in your program, this function returns true, if the button is logical ON (pressed).
-
-
+***
 
 ### Preprocessor Definitions
 |Definition|Controls
