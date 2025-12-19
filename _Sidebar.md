@@ -7,7 +7,9 @@
   - [IStatusHandler](Interfaces#istatushandler)
   - [IMessageEventReceiver](MessageBus#imessageeventreceiver)
 
-## Runtime Function / Classes
+## Modules
 - [Button](Button) - Button control
-- [Pin Controller](PinController) - Input/Output pin control
+
+## Runtime Function / Classes
+- [PinController](PinController) - Input/Output pin control
 - [Simple Delay](SimpleDelay) - Delay counter
