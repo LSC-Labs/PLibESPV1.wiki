@@ -1,6 +1,6 @@
-## CButton
+## :gear: CButton
 
-> The button class is based on [CInputPinController](PinController#CInputPinController) and has features to support buttons:
+> The button class is based on [CInputPinController](PinController#CInputPinController) and supports the framework:
 - Debouncing function - adjustable
 - Query the logical button state (on/off)
 - Interrupt support - No polling necessary when using interrupts
@@ -8,11 +8,13 @@
 - Supports the Application message bus with button pressed messages
 
 If you want to be informed, when the button status is changed, listen on the Application message bus (Appl.MsgBus).
-### Module Support
-|Element | Support
-|-- |--
-|Message Bus (send) | Sends messages on "Application Messagebus"
 
+> [!IMPORTANT] 
+> When processing the messages of this module, keep in scope, that the message comes inside an interrupt - so don't waste time.
+
+|Module Support | Description
+|-- |--
+|Message Bus (send) | Sends messages on "Application Message Bus"<table><tr><td>MSG_BUTTON_ON</td><td>-null-</td><td>Button Pin</td></tr><tr><td>MSG_BUTTON_OFF</td><td>-null-</td><td>Button Pin</td></tr></table>
 
 ### Constructors
 ```
@@ -34,11 +36,7 @@ CButton(int nPin, bool bLowLevelIsOn = false, bool bUsePullUpDown = true)
 `bool isPressed()`
 > While polling (in the main loop) or requesting the status in your program, this function returns true, if the button is logical ON (pressed).
 
-### Messages in context
-|Message|Object|Details
-|-- | -- |-- |
-|MSG_BUTTON_ON | -null- | Pin Number
-|MSG_BUTTON_OFF | -null- | Pin Number
+
 
 ### Preprocessor Definitions
 |Definition|Details
