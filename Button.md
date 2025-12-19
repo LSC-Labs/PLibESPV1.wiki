@@ -8,6 +8,9 @@
 - Supports the Application message bus with button pressed messages
 
 If you want to be informed, when the button status is changed, listen on the Application message bus (Appl.MsgBus).
+### Module Support
+|Element | Support
+|Message Bus (send) | Sends messages on "Application Messagebus"
 
 
 ### Constructors
