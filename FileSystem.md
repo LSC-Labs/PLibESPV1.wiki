@@ -1,2 +1,7 @@
 ## :gear: CFS
-> The file system supports only the new LittleFS system and is an enhancement of the FS.
+> The file system supports the framework with the new LittleFS system.
+```
+#include <FileSystem.h>
+
+CFS oFS();
+```
