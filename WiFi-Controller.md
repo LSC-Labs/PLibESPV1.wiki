@@ -94,10 +94,6 @@ As it is designed as a module inside the runtime library, you can configure the 
 </table>
 
 ### Web GUI Page
-> Use the page "WiFi" from the library (pages.json)
+> To use, include the page "WiFi" from the library into your project
 
-![WiFi AP](doc/resources/WiFi-Screen-AP.png)
-
-
-
-
+<img width="819" height="525" alt="WiFi-Screen" src="https://github.com/user-attachments/assets/b0ddd0d0-250b-435a-bd98-7f8d96396af0" />
