@@ -2,11 +2,13 @@
 > The WiFi Controller offers a WiFi access point for initial setup and a WiFi client mode to operate inside existing networks.
 As it is designed as a module inside the runtime library, you can configure the WiFi controller with the library config mechanism, which is the IConfigHandler interface.
 
-- Access point mode - for initial setup and/or for standalone solution
-- Client mode to join an existing network
-- Configuration via the config interface and editable in WebGUI 
-- Status via the status interface
-- Fallback mode, if client can not connect to an existing network
+- Access point mode - for initial setup and/or for standalone solution.
+- Client mode to join an existing network.
+- Configuration via the IConfigHandler interface, editable in WebGUI.
+- Status via the IStatusHandler interface.
+- Supports the IMessageEventReceiver interface.
+- Fallback mode, if client can not connect to an existing network.
+
 
 <table>
    <thead>
@@ -90,4 +92,9 @@ As it is designed as a module inside the runtime library, you can configure the 
       </tr>
    </tbody>
 </table>
+
+### Web GUI Page
+> Use the page "WiFi" from the library (pages.json)
+
+![WiFi screen - AP](https://github.com/LSC-Labs/PLibESPV1/tree/main/doc/resources/WiFi-Screen-AP.png)
 
