@@ -96,5 +96,5 @@ As it is designed as a module inside the runtime library, you can configure the 
 ### Web GUI Page
 > Use the page "WiFi" from the library (pages.json)
 
-![WiFi screen - AP](https://github.com/LSC-Labs/PLibESPV1/tree/main/doc/resources/WiFi-Screen-AP.png)
+![WiFi screen - AP](doc/resources/WiFi-Screen-AP.png)
 
