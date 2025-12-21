@@ -30,7 +30,7 @@ As it is designed as a module inside the runtime library, you can configure the 
          </td>
       </tr>
       <tr>
-         <td>Message Bus (listen)</td>
+         <td>Message Bus (listen)<br/>(IMessageEventReceiver)</td>
          <td>
              The module is listening on the Message Bus
              <table>
@@ -44,7 +44,7 @@ As it is designed as a module inside the runtime library, you can configure the 
          </td>
       </tr>
       <tr>
-         <td>Configuration</td>
+         <td>Configuration<br/>(IConfigHandler)</td>
          <td>
            <table>
             <tr><td>ap_mode</td><td>bool</td><td>Access Point mode (true) or Station mode (false)</td></tr>
@@ -64,6 +64,28 @@ As it is designed as a module inside the runtime library, you can configure the 
             <tr><td>gwip</td><td>string (ip)</td><td>The ip address of the gateway, when static address is selected</td></tr>
             <tr><td>dnsip</td><td>string (ip)</td><td>The ip address of the dns service, when static address is selected</td></tr>
            </table>
+         </td>
+      </tr>
+      <tr>
+         <td>Status<br/>(IStatusHandler)</td>
+         <td>The module offers status information
+            <table>
+               <tr><td>accesspoint</td><td>bool</td><td>Device is in Access Point mode (true)</td></tr>
+               <tr><td>stationmode</td><td>bool</td><td>Device is in Station mode (true)</td></tr>
+               <tr><td>isConnected</td><td>bool</td><td>Device is connected to a WiFi (true)</td></tr>
+               <tr><td>startTime</td><td>unsigned long</td><td>Start time in milliseconds</td></tr>
+               <tr><td>stopTimpe</td><td>unsigned long</td><td>Stopped since in milliseconds</td></tr>
+               <tr><td>restartTime</td><td>unsigned long</td><td>Restart time in milliseconds</td></tr>
+               <tr><td>onlineTime</td><td>unsigned long</td><td>Online time in milliseconds</td></tr>
+               <tr><td>ssid</td><td>string</td><td>The current ssid (Access Point and Station mode)</td></tr>
+               <tr><td>mac</td><td>string (mac)</td><td>The mac address of the device</td></tr>
+               <tr><td>dns</td><td>string (ip)</td><td>The current dns address (Station mode only)</td></tr>
+               <tr><td>ip</td><td>string (ip)</td><td>The current ip address</td></tr>
+               <tr><td>gateway</td><td>string (ip)</td><td>The current gateway address</td></tr>
+               <tr><td>netmask</td><td>string (ip)</td><td>The current net mask</td></tr>
+               <tr><td>hostname</td><td>string</td><td>The current hostname of the device</td></tr>
+               <tr><td>rssi</td><td>int8_t</td><td>The current signal strength of the WiFi network</td></tr>
+            </table>
          </td>
       </tr>
    </tbody>
