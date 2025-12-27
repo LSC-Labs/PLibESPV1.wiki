@@ -17,7 +17,7 @@
                        copy the needed data if you want to keep them.
                    </td>
                    <td>**nTotalBytes (int)**<br/><br/> size of the message received</td>
-               ****</tr>
+               </tr>
             </table>
          </td>
       </tr>
@@ -33,6 +33,20 @@
             </table>
          </td>
       </tr>
+      <tr>
+         <td>Configuration<br/><IConfigHandler></td>
+         <td>
+          <table>
+            <tr><td>enabled</td><td>bool</td><td>MQTT client is enabled (true)</td></tr>
+            <tr><td>host</td><td>string</td><td>Hostname or ip address of the MQTT service</td></tr>
+            <tr><td>user</td><td>string</td><td>if set, the technical user to connect to the MQTT service</td></tr>
+            <tr><td>passwd</td><td>string</td><td>The password of the technical user</td></tr>
+            <tr><td>topic</td><td>string</td><td>The topic to publish/listen on the MQTT service</td></tr>
+          </table>
+         </td>
+      </tr>
    </tbody>
 </table>
+
+***
 
