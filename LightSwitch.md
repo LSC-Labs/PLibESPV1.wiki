@@ -30,6 +30,7 @@ while(1) {
    oLed.blink(1000,500);
 }
 ````
+***
 
 `void wave(ulFadeInMillis, ulFadeOutMillis, ulOnMillis, ulOffMillis, nMaxLevelInPercent)`
 > Waves the light in the defined period.
@@ -41,6 +42,16 @@ while(1) {
 |ulOnMillis| unsigned long| On time in milliseconds.
 |ulOffMillis| unsigned long| Off time in milliseconds.
 |nMaxLevelInPercent| integer| Max brightnes of ON in percent 0 - 100.
+
+***
+`void setBrightness(int nPercent)`
+> Set the brightness of the light in percent.
+
+***
+`int getBrigthness()`
+> gets the current brightness of the light in percent (0-100)
+
+
 
 
 
