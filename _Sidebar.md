@@ -10,7 +10,7 @@
 ## Modules
 - [Button](Button) - Button control
 - [LightSwitch](LightSwitch) - Control a light / LED
-- [WiFi Controller](WiFi Controller) - WiFi Control
+- [WiFi Controller](WiFi_Controller) - WiFi Control
 
 ## Runtime Function / Classes
 - [FileSystme](FileSystem) - File I/O
