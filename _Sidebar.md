@@ -11,7 +11,7 @@
 - [Button](Button) - Button control
 - [Light Switch](LightSwitch) - Control a light / LED
 - [MQTT Controller](MQTTController) - MQTT Client
-- [WiFi Controller](WiFi_Controller) - WiFi Control
+- [WiFi Controller](WiFiController) - WiFi Control
 
 ## Runtime Function / Classes
 - [File System](FileSystem) - File I/O
