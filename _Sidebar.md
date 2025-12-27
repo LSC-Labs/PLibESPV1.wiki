@@ -9,10 +9,11 @@
 
 ## Modules
 - [Button](Button) - Button control
-- [LightSwitch](LightSwitch) - Control a light / LED
+- [Light Switch](LightSwitch) - Control a light / LED
+- [MQTT Controller](MQTTController) - MQTT Client
 - [WiFi Controller](WiFi_Controller) - WiFi Control
 
 ## Runtime Function / Classes
-- [FileSystme](FileSystem) - File I/O
-- [PinController](PinController) - Input/Output pin control
-- [SimpleDelay](SimpleDelay) - Delay counter
+- [File System](FileSystem) - File I/O
+- [Pin Controller](PinController) - Input/Output pin control
+- [Simple Delay](SimpleDelay) - Delay counter
