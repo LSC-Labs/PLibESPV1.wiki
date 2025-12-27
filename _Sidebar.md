@@ -9,8 +9,9 @@
 
 ## Modules
 - [Button](Button) - Button control
+- [LightSwitch](LightSwitch) - Control a light / LED
 
 ## Runtime Function / Classes
 - [FileSystme](FileSystem) - File I/O
 - [PinController](PinController) - Input/Output pin control
-- [Simple Delay](SimpleDelay) - Delay counter
+- [SimpleDelay](SimpleDelay) - Delay counter
