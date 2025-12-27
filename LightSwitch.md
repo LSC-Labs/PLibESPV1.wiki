@@ -4,7 +4,7 @@ The Light Switch is a module which supports you to handle a light / LED.
 - wave the light
 - blink the light
 
-The Light Switch is based on the [COutputPinController](PinController/COutputPinController)
+The Light Switch is based on the [COutputPinController](PinController#COutputPinController)
 
 ### Constructor
 ```
