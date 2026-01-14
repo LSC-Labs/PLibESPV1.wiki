@@ -41,18 +41,18 @@ to worry about how handle them in detail, the library supports you with defaults
 The runtime supports you with security functions, handle JSON (Arduino JSON) object and helps you with debugging macros and other functionalities.
 Most functionality is encapsulated in "Modules" (Standards and your own modules) and they are managed by the framework.
 
-## Module Function
+## Modules
 
-Each module consists of two (optional) main parts:
+Each module consists of two (optional) parts:
 - A html frontend page to configure or show the status of your module.
-- A runtime part on the device, that handles the functionality.
+- A runtime part on the device, handling the functionality.
 
 ### Module Frontend
-The frontend is a html partial page with your functionality and offers:
-- Usage your element id's without conflicting with other module pages.
-- Coding the page in html / javascript without touching the main html logic.
-- Page code is isolated in single files, to avoid touching the standard runtime.
-- Insert menu entries in the main menu by simple declaration.
+The frontend is a html partial page and offers:
+- Usage of your html element id's without conflicts with other pages.
+- Additional javascript for your page without touching the main html logic.
+- Your code is isolated in a single file, to avoid touching the standard runtime.
+- Inserting of main menu entries by simple declaration.
 - Usage of reusable SVG icons without wasting space.
 - Multilinguale support (i18n).
 - Automatic handling of config data - mostly in html declaration.
