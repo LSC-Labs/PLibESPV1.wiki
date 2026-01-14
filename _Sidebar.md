@@ -14,6 +14,7 @@
 - [WiFi Controller](WiFiController) - WiFi Control
 
 ## Runtime Function / Classes
+- [Development Helper](DevelopmentHelper) - Macros
 - [File System](FileSystem) - File I/O
 - [Pin Controller](PinController) - Input/Output pin control
 - [Simple Delay](SimpleDelay) - Delay counter
