@@ -1,6 +1,6 @@
 ## :gear: CWiFiController
 > The WiFi Controller offers a WiFi access point for initial setup and a WiFi client mode to operate inside existing networks.
-As it is designed as a module inside the runtime library, you can configure the WiFi controller with the library config mechanism, which is the IConfigHandler interface.
+As it is designed as a module inside the runtime library, you can configure the WiFi controller with the library config mechanism, the IConfigHandler interface.
 
 - Access point mode - for initial setup and/or for standalone solution.
 - Client mode to join an existing network.
