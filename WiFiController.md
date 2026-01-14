@@ -42,6 +42,8 @@ void setup() {
 
 ```
 
+### Messages used
+
 <table>
    <thead>
       <tr><th>:gear: Using</th><th>Supports</th>
@@ -59,7 +61,7 @@ void setup() {
                <tr><td>MSG_WIFI_ERROR</td><td>-null-</td><td>wl_status_t</td><td>The WiFi error code</td></tr>
                <tr><td>MSG_WIFI_DISABLING</td><td>-null-</td><td>0</td><td>The WiFi will be disabled</td></tr>
                <tr><td>MSG_WIFI_DISABLED</td><td>-null-</td><td>0</td><td>The WiFi is disabled now</td></tr>
-               <tr><td>MSG_WIFI_SCAN_RESULT</td><td>JsonDocument</td><td>0</td><td>The WiFi scan result</td></tr>
+               <tr><td>MSG_WIFI_SCAN_RESULT</td><td>JsonDocument</td><td>0</td><td>The WiFi scan result<br/>(Also answer to MSG_WIFI_SCAN)</td></tr>
             </table>
          </td>
       </tr>
@@ -72,11 +74,21 @@ void setup() {
                    <td>MSG_WIFI_SCAN</td>
                    <td>-</td>
                    <td>-</td>
-                   <td>Scan the Wifi for existing networks. Result will be sent with MSG_WIFI_SCAN_RESULT </td>
+                   <td>Scan the Wifi for existing networks. Result will be sent with MSG_WIFI_SCAN_RESULT</td>
                 </tr>
             </table>
          </td>
       </tr>
+    </tbody>
+</table>
+
+### Configuration fields
+
+<table>
+   <thead>
+      <tr><th>:gear: Using</th><th>Supports</th>
+   </thead>
+   <tbody>
       <tr>
          <td>Configuration<br/>(IConfigHandler)</td>
          <td>
@@ -100,6 +112,15 @@ void setup() {
            </table>
          </td>
       </tr>
+   </tbody>
+</table>
+
+### Status information
+<table>
+   <thead>
+      <tr><th>:gear: Using</th><th>Supports</th>
+   </thead>
+   <tbody>
       <tr>
          <td>Status<br/>(IStatusHandler)</td>
          <td>The module offers status information
