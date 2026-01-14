@@ -9,6 +9,38 @@ As it is designed as a module inside the runtime library, you can configure the 
 - Supports the IMessageEventReceiver interface.
 - Fallback mode, if client can not connect to an existing network.
 
+### Setup
+As the WiFiController is a module, it uses the framework interfaces
+- IStatusHandler
+- IConfigHandler
+- IMessageEventReceiver (Default: automatic registration at Global Message Bus)
+
+The global application object `Appl` is asked for the hostname to use.
+
+```
+#include <WiFiController.h>
+
+CWiFiControlle oWiFiController;
+
+void setup() {
+
+   // Register the wifi controller to connect the configuration section "wifi"
+   Appl.addConfigHandler("wifi",&oWiFiController);
+ 
+   // Register the wifi controller so it will be part of the status requests
+   Appl.addStatusHandler("wifi",&oWiFiController);
+
+   ...
+   // initialize the rest of the application and ask the application to load the configuration
+   Appl.init(APP_NAME,APP_VERSION);  
+   bool bUseConfigData = Appl.readConfigFrom(CONFIG_FILE);
+   ...
+
+    // Initialize and start the WiFi with config if available
+    oWiFiController.startWiFi(bUseConfigData);
+}
+
+```
 
 <table>
    <thead>
