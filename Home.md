@@ -19,11 +19,11 @@ As an example the WiFi module (CWiFiController):
 - Same the status information, the module inserts it's status when the main application is asked for an overall status.
 - When the status of the WiFi changes, message will be sent on the Global Message Bus, so other modules, like the Status LED or the MDNS can react on this.
 - If you want to know about available other WiFi networks nearby, you can "ask" the WiFi module by sending the message "SCAN_WIFI" as request.
-The module will answer also with a message containing a JSON object will all found networks, when it finished the scan.
-- The module will also use the logging mechanism of the main application object.
+The module will answer with a message containing a JSON object will all found networks, when it finished the scan.
+- Additional information on runtime? The module use the logging mechanism of the main application object.
 
 You want to have an Status RGB LED in your device? Simple make an instance of the `CSysStatusLED` and register the module. Immediately you
-will get visual information about the WiFi Status and if a shutdown/reboot is in place. By deriving from this class, you can insert your own logic to the status LED to enhance the view - no change of your existing code is necessary !
+will get visual information about the WiFi Status and if a shutdown/reboot is in place. By deriving from this class, you can insert your own logic and enhance the behave - no change of your existing code is necessary !
 
 
 ## Architecture
