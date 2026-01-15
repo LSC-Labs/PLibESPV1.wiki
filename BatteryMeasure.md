@@ -54,7 +54,7 @@ void setup() {
          <td>Status<br/>(IStatusHandler)</td>
          <td>The module offers status information
             <table>
-               <tr><td>volts</td><td>float</td><td>The current voltage</td></tr>
+               <tr><td>volt</td><td>float</td><td>The current voltage</td></tr>
             </table>
          </td>
       </tr>
