@@ -8,6 +8,7 @@
   - [IMessageEventReceiver](MessageBus#imessageeventreceiver)
 
 ## Modules
+- [Battery](BatteryMeasure) - Battery status
 - [Button](Button) - Button control
 - [Light Switch](LightSwitch) - Control a light / LED
 - [MQTT Controller](MQTTController) - MQTT Client
