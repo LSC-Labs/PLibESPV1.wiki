@@ -1,6 +1,6 @@
 ## CBatteryMeasure
 > Module to measure the battery status
-Is using the runtime to get the necessary parameters and to send the status.
+is using the runtime to get the necessary parameters and to send the status.
 
 
 ### Setup
