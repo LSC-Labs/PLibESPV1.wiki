@@ -1,4 +1,4 @@
-# Architektur
+# Architectur
 The framework operates on modules that are selected in build process of the project.
 The modules covers everything they need to operate and has only dependencies to 
 the framework, but not to other modules.
