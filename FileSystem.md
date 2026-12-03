@@ -1,85 +1,115 @@
-## :gear: CFS
-> The file system supports the framework with the new LittleFS system.
-```
+# :gear: CFS
+
+> The file system helper supports the framework with LittleFS. Modules use `CFS` instead of LittleFS / SPIFFS directly,
+> so the file system can be changed in one place.
+
+```cpp
 #include <FileSystem.h>
 
-CFS oFS();
+CFS oFS;
+if(oFS.fileExists("/config.json")) { ... }
 ```
 
-### Constructor
+> Do not store file names in `F("")` macros - LittleFS throws an exception.
+
+## Constructor
+
 `CFS()`
-> Creates an instance to access the filesystem. 
-> You can create multiple instances of this class, the first one will open the filesystem.
+> Creates an instance to access the file system.
+> You can create multiple instances of this class - the first one opens (mounts) the file system.
 
-### Members
-#### getBaseFS
-- `FS getBaseFS()`
-> returns LittleFS - the base filesystem. Use this function to ensure you get the right filesystem, even if it changes.
+## Members
+
+### getBaseFS
+
+`FS getBaseFS()`
+> Returns the base file system (LittleFS). Use this function to ensure you get the right file system, even if it changes.
+
 ***
 
-#### writeStatusTo
-- `void writeStatusTo(JsonObject &oNode)`
-> Is part of the `IStatusHandler` framework interface.
-> Call to get status information of the filesystem.
+### getTotalBytes / getUsedBytes
+
+`size_t getTotalBytes()`
+> Total bytes of the file system.
+
+`size_t getUsedBytes()`
+> Used bytes of the file system.
+
 ***
 
-#### getTotalBytes 
-- `size_t getTotalBytes()`
-> returns the total bytes of the file system.
+### fileExists
+
+`bool fileExists(const char *pszFileName)`
+`bool fileExists(String &strFileName)`
+> `true`, if the file exists.
+
 ***
 
-#### getUsedBytes
-- `size_t getUsedBytes()`
-> returns the used bytes of the file system.
+### deleteFile
+
+`void deleteFile(const char *pszFileName)`
+`void deleteFile(String &strFileName)`
+> Deletes the file, if it exists.
+
+`void deleteAllFilesOnPath(const char *pszPath)`
+> Deletes all files below the path.
+
 ***
 
-#### fileExists
-- `bool fileExists(const char *pszFileName)`
-- `bool fileExists(String &strFileName)`
-> returns true, if the file exists, otherwise false.
+### getFileSize
+
+`size_t getFileSize(const char *pszFileName)`
+`size_t getFileSize(String &strFileName)`
+> Size of the file in bytes, `0` if it can not be read.
+
 ***
 
-#### deleteFile
-- `void deleteFile(const char *pszFileName)`
-- `void deleteFile(String &strFileName)`
-> if the file exists, it will be deleted.
+### getFileList
+
+`String getFileList(const char *pszPath = "/")`
+> The list of files as JSON array text:
+> - `t` - type of the entry: `F` (file), `D` (directory) or `-` (unknown)
+> - `s` - size of the entry
+> - `n` - file name
+
+`bool getFileList(JsonNode &oDirDoc, const char *pszPath = "/")`
+> Writes the list of files into the JSON node - see above.
+
 ***
 
-#### getFileSize
-- `size_t getFileSize(const char *pszFileName)`
-- `size_t getFileSize(String &strFileName)`
-> Gets ths size of the file. If it does not exist, the file size is -1.
+### Loading files
+
+`size_t loadFileToBuffer(const char *pszFileName, std::unique_ptr<char[]> &pData)`
+> Loads a file into a zero terminated buffer and returns the size of the file.
+
+`bool loadFileToString(const char *pszFileName, String &strData)`
+> Loads a file into the string. Returns `false`, if the file could not be loaded.
+
+`bool loadJsonContentFromFile(const char *pszFileName, JsonNode &oDoc)`
+> Loads and parses the file into the [JsonNode](JsonNode). Returns `true` on success.
+
 ***
 
-#### getFileList
-- `String getFileList(const char *pszPath)`
-> get the list of files in a String. The content is formated as a JSON array, so you can parse it with ArduinoJSON.
-- "t" is the type of entry, either "F", "D" or "-" (File/Directory,unknown)
-- "s" is the size of the entry.
-- "n" is the file name.
+### Saving files
 
-- `bool getFileList(JsonDocument &oDoc, const char *pszPath)`
-> writes the list of files into the json document - see `getFileList(const char *pszPath)` above.
+`bool saveJsonContentToFile(const char *pszFileName, JsonNode &oDoc)`
+> Serializes the JSON node and writes it to the file. Returns `true` on success.
+
 ***
 
-#### loadFile
-- `size_t loadFileToBuffer(const char* strFileName, std::unique_ptr<char[]> &pData)`
-> loads a file into the buffer pData and returns the size of the file.
+### writeStatusTo
 
-- `bool loadFileToString(const char* strFileName, String &strData)`
-> loads a file into the string strData and returns true when the file was loaded, or false if the file could not be found.
+`void writeStatusTo(JsonNode &oStatus, int nLevel = STATUS_LEVEL_INFO)`
+> Part of the [IStatusHandler](Interfaces#istatushandler) interface. With `STATUS_LEVEL_INFO` and higher:
 
-- `bool loadJsonContentFromFile(const char* strFileName, JsonDocument &oDoc)`
-> loads the file 'pszFileName' into the json document 'oDoc'. Returns true if successfully written.
-***
+| Key | Description |
+| --- | --- |
+| `fs_total` | Total bytes |
+| `fs_used` | Used bytes |
 
-#### saveFile
-- `bool saveJsonContentToFile(const char* pszFileName, JsonDocument &oDoc)`
-- `bool saveJsonContentToFile(const char* pszFileName, JsonObject &oDoc)`
-> writes the json document oDoc to the file given in pszFileName. Returns true if successfully written.
-***
+```cpp
+CFS oFS;
+// setup(): Appl.addStatusHandler("fs", &oFS);
+```
 
-
-
-
-
+> The system status of [Appl](Application#system-status) already contains `fs_total` and `fs_used`.

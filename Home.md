@@ -1,72 +1,87 @@
-# PLibESPV1 
-A runtime for ESP/Arduino Devices with helper modules.
+# PLibESPV1
 
-Objective is to ease the development of smart devices, based on ESP and Arduino.
-This library helps to concentrate on your functionality and offers you a bunch of modules for the web frontend and the device itself.
+A runtime for ESP8266 / ESP32 devices (Arduino framework) with ready-to-use modules and a web frontend.
 
-The idea is, that there are modules that stays isolated, like WiFi, a Web Server and your own logic for the device.
- Normally you call component functions, but 
-this can become ugly, as you have to implement all the definitions in single files or to write all code in one huge sketch.
-Also, if you remove an component from your code, you have to remove calls to this component, otherwise it wouldn't compile.
+The objective is to ease the development of smart devices. The library takes care of the "boring" parts - WiFi setup,
+configuration, status, web GUI, MQTT, firmware update - so you can concentrate on the functionality of your device.
 
-This library offers you a main coordinator (application) with a message bus and standard interfaces, so you communicate with other modules and keep it isolated. As a module picks the messages from the bus, you do not need to bother about other components if they are place or not.
+> New here? Start with [Getting Started](GettingStarted).
 
-A module stays isolated in single files. This makes it much more simpler to develop and even enables the possibility to test them.
-As the configuration, the status and the communication follows standard interfaces, you even don't have to know the correct syntax or the internals of a module. 
+## The idea
 
-As an example the WiFi module (CWiFiController):
-- The configuration is done via a JSON file, which is managed by the main application object (Appl). Reading, Writing, even the change of the configuration (solved via a html module part, that can be included in your web frontend) is done by the framework.
-- Same the status information, the module inserts it's status when the main application is asked for an overall status.
-- When the status of the WiFi changes, message will be sent on the Global Message Bus, so other modules, like the Status LED or the MDNS can react on this.
-- If you want to know about available other WiFi networks nearby, you can "ask" the WiFi module by sending the message "SCAN_WIFI" as request.
-The module will answer with a message containing a JSON object will all found networks, when it finished the scan.
-- Additional information on runtime? The module use the logging mechanism of the main application object.
+Modules stay **isolated**. Normally you call functions of other components directly - this becomes ugly, as you have to
+know all definitions, and if you remove a component, you have to remove all calls to it, otherwise your code doesn't compile.
 
-You want to have an Status RGB LED in your device? Simple make an instance of the `CSysStatusLED` and register the module. Immediately you
-will get visual information about the WiFi Status and if a shutdown/reboot is in place. By deriving from this class, you can insert your own logic and enhance the behave - no change of your existing code is necessary !
+This library offers a main coordinator - the global application object [`Appl`](Application) - with a
+[message bus](MessageBus) and standard [interfaces](Interfaces). Modules communicate via the message bus and do not need to
+know if other modules are in place or not.
 
+As an example the WiFi module ([CWiFiController](WiFiController)):
+
+- The configuration is stored in a JSON file, managed by `Appl`. Reading, writing and changing the configuration
+  (with the WiFi page of the web frontend) is done by the framework.
+- The module inserts its status when `Appl` is asked for the overall status.
+- When the WiFi state changes, messages are sent on the message bus, so other modules - like the
+  [status LED](RGBLed#csysstatusled), [mDNS](MDNSController), [NTP](NTPHandler) or the [web server](WebServer) - can react.
+- To get a list of WiFi networks nearby, send `MSG_WIFI_SCAN` on the bus. The module answers with `MSG_WIFI_SCAN_RESULT`.
+- Runtime information is written with the logging mechanism of `Appl`.
+
+Want an RGB status LED? Create an instance of [`CSysStatusLed`](RGBLed#csysstatusled) and register it on the message bus -
+it shows the WiFi state, firmware updates and pending reboots. Derive from the class to change the behavior,
+no change of your existing code is necessary.
+
+## Features
+
+- WiFi access point with captive portal for the initial setup, station mode with fallback
+- Web frontend (admin GUI) with multi-language support, authentication, backup/restore and firmware update (OTA)
+- WebSocket and REST API
+- MQTT client with heartbeat, command topics and Home Assistant auto discovery
+- mDNS (`<devicename>.local`) and NTP time
+- Helper modules: buttons, LEDs (blink/wave/PWM), RGB LEDs, battery measurement, delays
+- Own lightweight JSON implementation ([JsonNode](JsonNode)), security helpers (AES, access tokens)
+- Works on ESP8266 and ESP32 - and parts of the runtime can be tested natively on the host
 
 ## Architecture
-In principle a device needs **modules**, like the WiFi or a MQTT to run your application.
-As all of this modules have mostly the same requirements the framework offers it in a standard way. 
-- Status of the device
-- Configuration of the device
-- Communication with other modules internal and external
 
-You don't have
-to worry about how handle them in detail, the library supports you with defaults and standard interfaces.
-> it is NOT necessary to implement all of them, only which are suitable to your solution.
+A device needs **modules** like WiFi or MQTT. All of them have the same requirements, which the framework offers in a
+standard way:
 
-## General Library
-The runtime supports you with security functions, handle JSON (Arduino JSON) object and helps you with debugging macros and other functionalities.
-Most functionality is encapsulated in "Modules" (Standards and your own modules) and they are managed by the framework.
+- Status of the device / module ([IStatusHandler](Interfaces#istatushandler))
+- Configuration of the device / module ([IConfigHandler](Interfaces#iconfighandler))
+- Communication with other modules, internal and external ([IMsgEventReceiver](MessageBus#imsgeventreceiver))
+
+> It is NOT necessary to implement all of them, only the ones that are suitable for your module.
+
+See [Architecture](Architecture) for details.
 
 ## Modules
 
 Each module consists of two (optional) parts:
-- A html frontend page to configure or show the status of your module.
+
 - A runtime part on the device, handling the functionality.
+- An HTML frontend page to configure or show the status of the module (see [Web Frontend](WebFrontend)).
 
-### Module Frontend
-The frontend is a html partial page and offers:
-- Usage of your html element id's without conflicts with other pages.
-- Additional javascript for your page without touching the main html logic.
-- Your code is isolated in a single file, to avoid touching the standard runtime.
-- Inserting of main menu entries by simple declaration.
-- Usage of reusable SVG icons without wasting space.
-- Multilinguale support (i18n).
-- Automatic handling of config data - mostly in html declaration.
-- Possibility to write a own page handler in javascript for your module page by overwriting needed functions.
-- Authorization context, already in html with declaration (without writing code).
-- Availability of standard components like save button (authenticated).
-- Subset of Bootstrap css with optimized space usage to be used in offline situations.
+### Module runtime
 
-### Module Runtime
-- Interface to read configuration
-- Interface to write configuration
+- Interface to read and write the configuration
 - Interface to offer the current status
-- Message bus to get and send information from and to standard and other modules
+- Message bus to get and send information from and to other modules
 
+### Module frontend
 
+The frontend is an HTML partial page and offers:
 
+- Usage of your HTML element ids without conflicts with other pages
+- Additional JavaScript for your page without touching the main HTML logic
+- Menu entries by simple declaration
+- Reusable SVG icons without wasting space
+- Multi-language support (i18n)
+- Automatic handling of config data - mostly by HTML declaration
+- Authorization context by declaration (without writing code)
+- Standard components like an (authenticated) save button
+- A subset of Bootstrap CSS with optimized size, usable offline
 
+## Where to go from here
+
+The [ESP-ProjectTemplate](https://github.com/LSC-Labs/ESP-ProjectTemplate) uses this library and prepares most of the
+environment for you (Visual Studio Code, PlatformIO, build scripts).

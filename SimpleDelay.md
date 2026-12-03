@@ -1,89 +1,152 @@
-## CSimpleDelay
+# CSimpleDelay
+
 Eases the handling of delays and timers for modules or functions running in loops.
-Uses a timestamp to see, if a time period has elapsed - does not block the processing.
+Uses a timestamp to check if a time period has elapsed - does not block the processing.
 
-### Sample
+All calculations use the elapsed time (`millis() - start`), so they stay correct when `millis()` overflows
+(every ~49.7 days).
 
+## Sample
+
+```cpp
+#include <SimpleDelay.h>
+
+CSimpleDelay oDelay1;                 // not running, no delay time
+CSimpleDelay oDelay2(2000);           // 2 seconds - starts immediately
+
+void loop() {
+    if(oDelay2.isDone()) {
+        doSomething();
+        oDelay2.restart();            // or next() for a constant interval
+    }
+}
 ```
-include <SimpleDelay.h>
 
-CSimpleDelay oDelay1 = CSimpleDelay();            // Creates an instance with default - starts immediately
-CSimpleDelay oDelay2 = CSimpleDelay(2000,true);   // Creates an instance with time and starts it immediately
+***
+
+## Constructors
+
+| Constructor | Description |
+| --- | --- |
+| `CSimpleDelay()` | Creates an inactive delay without delay time. |
+| `CSimpleDelay(unsigned long ulDelayMillis)` | Creates the delay and starts it immediately. |
+
+## Members
+
+### start
+
+`CSimpleDelay * start(unsigned long ulDelayMillis, bool bStartNow = true)`
+> Starts the delay countdown.
+
+| Argument | Type | Meaning |
+| --- | --- | --- |
+| ulDelayMillis | unsigned long | New delay time in milliseconds. If `0`, the previous delay time is used. |
+| bStartNow | bool | `true` (default): the delay runs from now. `false`: only the delay time is set, the delay is not running (`isDone()` is `false` until `restart()` - or `setExpired()` for an immediate first run). |
+
+Returns the object itself.
+
+***
+
+### restart
+
+`unsigned long restart()`
+> Restarts the delay with the current delay time. Returns the end time (millis value, may wrap around).
+
+***
+
+### restartWith
+
+`unsigned long restartWith(unsigned long ulDelayMillis)`
+> Sets the delay time exactly (also `0`) and restarts the delay now. Returns the end time.
+
+***
+
+### next
+
+`unsigned long next()`
+> Advances to the next period without resetting the start time to now. Keeps a constant interval, even if the check
+> is late. Missed periods are skipped (not caught up). Returns the end time of the current period.
+
+***
+
+### setDelay / getDelay
+
+`void setDelay(unsigned long ulDelayMillis)`
+> Sets the delay time exactly (also `0` - unlike `start()`). The running state is kept.
+
+`unsigned long getDelay()`
+> Returns the delay time in milliseconds.
+
+***
+
+### stop
+
+`void stop()`
+> Stops the delay. The delay time is kept for `restart()`.
+
+***
+
+### reset
+
+`void reset()`
+> Stops the delay and clears the delay time. To reuse the delay, set a new delay time.
+
+***
+
+### isActive
+
+`bool isActive()`
+> `true`, if the delay is running.
+
+***
+
+### isDone
+
+`bool isDone()`
+> `true`, if the delay time has elapsed or the delay was set expired with `setExpired()`.
+> If the delay is not running, the result is `false`.
+
+***
+
+### setExpired / isExpired
+
+`void setExpired()`
+> Marks the delay as expired - `isDone()` returns `true` without changing the start time.
+> Useful to force an immediate first run.
+
+`bool isExpired()`
+> `true`, if the delay was set expired explicitly with `setExpired()` (not if the time has elapsed).
+
+***
+
+### getElapsed
+
+`unsigned long getElapsed()`
+> Elapsed time since the start in milliseconds. `0`, if the delay is not running.
+
+***
+
+### getRemaining
+
+`unsigned long getRemaining()`
+> Remaining time until the delay is done in milliseconds.
+> `0`, if the delay is not running or already elapsed.
+
+***
+
+### printDiag
+
+`void printDiag()`
+> Prints start, delay, elapsed and remaining time to Serial.
+
+***
+
+### setTimeSource
+
+`static void setTimeSource(TTimeSource fnTimeSource)`
+> Replaces the time source (default `millis()`) - used for tests. `nullptr` restores `millis()`.
+
+```cpp
+static unsigned long s_ulFakeTime = 0;
+CSimpleDelay::setTimeSource([]() { return s_ulFakeTime; });
 ```
-
-
-
-***
-### Constructor
-#### CSimpleDelay(unsigned long ulDelayMillis, bool bStartNow)
-Creates the object
-| Argument | Value | Meaning
-|:-- |:-- |:--
-|ulDelayMillis | unsigned long (optional) | milliseconds for the delay to wait until it becomes done. If not specified, the timer is stopped.
-|bStartNow| bool (optional - default = true) | true == starts immediately the timer, false == the timer becomes inactive.
-
-### Members
-***
-
-#### void start(unsigned long ulDelayMillis, bool bStartNow)
-Starts the timer again, if defined with a new time.
-| Argument | Value | Meaning
-|:-- |:-- |:--
-|ulDelayMillis | unsigned long (optional) | milliseconds for the delay to wait until it becomes done. If 0, the previous delay time stays in place, otherwise this is the new delay time.
-|bStartNow| bool (optional - default = true) | starts immediately the timer - otherwise the timer will be inactive.
-
-***
-
-#### void stop()
-Stops the timer (Start time becomes 0)
-
-***
-
-#### void reset()
-Reset / Stops the time by setting Start AND Delay to 0. If you want to reuse the timer, you have to specify a new delay time.
-
-***
-
-#### bool isActive()
-Asks if the delay time is active or stopped (Start time is 0).
-
-Returns a bool (true/false) value.
-
-***
-
-#### bool isDone()
-Asks the timer if the delay time has expired. If the timer is inactive, the result is always false.
-
-Returns a bool (true/false) value:
-- true, when the timer has expired, the delay time is reached,
-- false, when you have still to wait
-
-***
-
-#### unsigned long getElapsed()
-Gets the elapsed time, since the timer has beed started.
-
-Even if the timer is stopped or is done, the elapsed time will still be counted. If the timer is stopped or was reseted, the result is the time, since the system is up and running in milliseconds.
-
-***
-
-#### unsigned long getRemaining()
-Gets the remaining time until the delay time is reached.
-
-Returns an unsigned long value.
-- If the timer is stopped, the result is 0
-- If the timer already elapsed, the result is 0
-- Otherwise it is the time to the delay timer finished in milliseconds.
-
-***
-#### void printDiag()
-Prints Diag information to the serial bus for debugging purposes.
-
-### Preprocessor Macros
-The following preprocessor macros can be used to control this implementation
-
-| Name | Value | Meaning
-|:-- |:-- |:--
-|LSC_DEBUG_APPL ||Inserts Debug Information into the code
-
-

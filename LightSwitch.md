@@ -1,60 +1,90 @@
-## :gear: CLightSwitch
-The Light Switch is a module which supports you to handle a light / LED.
-- set the brightnes
-- wave the light
+# :gear: CLightSwitch
+
+The light switch supports you to handle a light / LED:
+
+- switch on / off, toggle
+- set the brightness (PWM)
 - blink the light
+- wave the light (fade in - hold - fade out - hold)
 
-The Light Switch is based on the [COutputPinController](PinController#COutputPinController)
+Blink and wave do not block: call them repeatedly (i.e. in every loop) - they change the output when the time
+of the current phase has elapsed.
 
-### Constructor
+The light switch is based on the [COutputPinController](PinController#coutputpincontroller) - all its members
+(`switchOn()`, `switchOff()`, `toggleSwitch()`, `isOn()`, ...) are available.
+
+```cpp
+#include <LightSwitch.h>
 ```
-CLightSwitch oLightSwitch;
-CLightSwitch oSW = new CLightSwitch(nPin, bLowLevelIsOff);
+
+## Constructor
+
+```cpp
+CLightSwitch oLed;                        // call setup() later
+CLightSwitch oLed(nPin, bLowLevelIsOn);
 ```
 
-### Members
+| Argument | Type | Description |
+| --- | --- | --- |
+| nSwitchPin | int | Pin of the light |
+| bLowLevelIsOn | bool | `true` (default): active HIGH - **inverted to the name**, see [COutputPinController](PinController#coutputpincontroller). `false`: active LOW (i.e. built-in LED of the ESP8266). |
 
-`void blink(ulOnMillis, ulOffMillis)`
+## Members
 
-> Is blinking the light. 
+`void blink(unsigned long ulOnMillis = 1000, unsigned long ulOffMillis = 1000)`
+> Blinks the light. Call repeatedly.
 
-|param|type|description
-|-- |-- |--
-|ulOnMillis| unsigned long| On time of the blinking sequence in milliseconds.
-|ulOffMillis| unsigned long| On time of the blinking sequence in milliseconds.
+| Param | Type | Description |
+| --- | --- | --- |
+| ulOnMillis | unsigned long | On time of the blink sequence in milliseconds |
+| ulOffMillis | unsigned long | Off time of the blink sequence in milliseconds |
 
-Example
-````
-// Will blink with 1 second on and 0.5 second off
-while(1) {
-   oLed.blink(1000,500);
+```cpp
+// Blinks with 1 second on and 0.5 seconds off
+void loop() {
+    oLed.blink(1000, 500);
+    Appl.dispatch();
 }
-````
-***
-
-`void wave(ulFadeInMillis, ulFadeOutMillis, ulOnMillis, ulOffMillis, nMaxLevelInPercent)`
-> Waves the light in the defined period.
-
-|param|type|description
-|-- |-- |--
-|ulFadeInMillis| unsigned long| Fade in time in milliseconds.
-|ulFadeOutMillis| unsigned long| Fade out time in milliseconds.
-|ulOnMillis| unsigned long| On time in milliseconds.
-|ulOffMillis| unsigned long| Off time in milliseconds.
-|nMaxLevelInPercent| integer| Max brightnes of ON in percent 0 - 100.
+```
 
 ***
-`void setBrightness(int nPercent)`
-> Set the brightness of the light in percent.
+
+`void restartBlink()`
+> Restarts the blink cycle - the next `blink()` call starts with the on phase.
 
 ***
-`int getBrigthness()`
-> gets the current brightness of the light in percent (0-100)
 
+`void wave(unsigned long ulFadeInMillis = 200, unsigned long ulFadeOutMillis = 200, unsigned long ulOnTime = 1000, unsigned long ulOffTime = 1000, int nMaxLevelInPercent = -1)`
+> Fade in - hold on - fade out - hold off. Call repeatedly.
 
+| Param | Type | Description |
+| --- | --- | --- |
+| ulFadeInMillis | unsigned long | Fade in time in milliseconds |
+| ulFadeOutMillis | unsigned long | Fade out time in milliseconds |
+| ulOnTime | unsigned long | On time in milliseconds |
+| ulOffTime | unsigned long | Off time in milliseconds |
+| nMaxLevelInPercent | int | Max. brightness of the on phase (10 - 100). Smaller values (default `-1`) use the current brightness. |
 
+***
 
+`void restartWave()`
+> Restarts the wave cycle - the next `wave()` call starts fading in from 0.
 
+***
 
+`void setBrightness(int nLevelInPercent = 100)`
+> Sets the brightness of the light in percent (0 - 100). If the light is on, the new level is applied immediately.
 
+***
 
+`int getBrightness()`
+> Gets the current brightness of the light in percent (0 - 100).
+
+***
+
+`void runTests()`
+> Switches the light on and off twice and prints the result to Serial (blocking - for diagnostics only).
+
+## See also
+
+- [CRGBLed](RGBLed) - three light switches as RGB LED

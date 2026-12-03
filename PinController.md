@@ -1,157 +1,151 @@
-## PinController
-To control a pin at the device, there are several classes in place
+# PinController
+
+To control a pin of the device, there are several classes in place:
 
 - [CPinController](#cpincontroller) - the base class for pin control
-- [CInputPinController](#cinputpincontroller) - a input pin controller
-- [COutputPinController](#coutputpincontroller) - a output pin controller
+- [CInputPinController](#cinputpincontroller) - an input pin controller
+- [COutputPinController](#coutputpincontroller) - an output pin controller
 
+***
 
-### CPinController
-The input pin controller has no constructor and no operator, it is the base for all pin controllers and remembers the pin number and if the logical activ status is high or low
+## CPinController
 
+The base class of all pin controllers. It has no public members and remembers the pin number (`-1` = not configured)
+and if the logical active state is HIGH or LOW.
 
-### CInputPinController
+***
+
+## CInputPinController
+
 > Input data control.
-> The input will be processed on a logical level, depending on the level mode. The state if the pin is **activ** depends on this mode.
+> The input is processed on a logical level, depending on the level mode. The state if the pin is **active**
+> depends on this mode.
 
-#### Sample
-```
+```cpp
 #include <InputPinController.h>
 
-CInputPinController oIn1 = CInputPinController();   
-CInputPinController oIn2 = CInputPinController(2,true,true);   
+CInputPinController oIn1;                     // call setup() later
+CInputPinController oIn2(D2, true, true);     // active low with internal pull up
 ```
 
-#### Constructor(s)
+### Constructors
+
 `CInputPinController()`
-> Creates the instance with defaults. You have to call setup(...) later to initialize the pin
+> Creates the instance with defaults. You have to call `setup(...)` later to initialize the pin.
 
 `CInputPinController(int nPin, bool bLowLevelIsOn = true, bool bWithPullUpOrDown = false)`
 > Creates the instance and initializes the pin immediately.
 
-|argument|type|description
-|-- |-- |--
-|nPin | int| Number of the pin
-|bLowLevelIsOn | bool | If true, low level will be handled as logical ON
-|bWithPullUpOrDown | bool | If true, the internal pull up / down should be used
+| Argument | Type | Description |
+| --- | --- | --- |
+| nPin | int | Number of the pin |
+| bLowLevelIsOn | bool | If `true`, LOW is handled as logical ON (active low) |
+| bWithPullUpOrDown | bool | If `true`, the internal pull resistor is used - see below |
 
+Internal pull resistors (`bWithPullUpOrDown`):
 
-#### Members
-##
-`void setup(int nPin, bool bLowLevelIsOn = true, bool bWithPullUpOrDown = false)`
+| Mode | Resistor | Available |
+| --- | --- | --- |
+| active low | pull up | all pins, except ESP8266 GPIO16 and ESP32 GPIO34..39 |
+| active high | pull down | ESP32: all pins except GPIO34..39. ESP8266: GPIO16 only - other pins need an external pull down resistor |
 
-If you used the default constructor without parameters, you have to call this member function to initialize the controller in the setup. It can also be called after the constructor with parameters or at runtime to reconfigure the I/O pin.
-If you are reconfiguring the object to reflect to another pin, the first pin defined will be in the state "as is" and will not be "deinitialized".
+### Members
 
-|argument|type|description
-|-- |-- |--
-|nPin | int| Number of the pin
-|bLowLevelIsOn | bool | If true, low level will be handled as logical ON
-|bWithPullUpOrDown | bool | If true, the internal pull up / down should be used
+`virtual void setup(int nPin, bool bLowLevelIsOn = true, bool bWithPullUpOrDown = false)`
+> Initializes the controller - needed after the default constructor. It can also be called at runtime to reconfigure
+> the pin. If you reconfigure the object to another pin, the first pin stays "as is" and is not "deinitialized".
 
-##
-`bool isPinLogicalOn()`
+***
 
-> Returns true, if the pin is logical on - depending on the level mode. If LowLevelIsOn was true in setup or constructor, the result of this function will be true, if the pin has a low level, otherwise false.
+`virtual bool isPinLogicalOn()`
+> Returns `true`, if the pin is logically on - depending on the level mode. With `bLowLevelIsOn` the result is
+> `true` if the pin is LOW.
 
-##
-`bool isPinLogicalOff()`
-> Is the counterpart of `isPinLogicalOn()` and for simple usage and readable code.
+***
 
-##
-`bool canSendInterrupts()`
-> Becomes true, if the pin is able to initiate interrupts when the level changes.
-> This can be used by higher classes like [CButton](button) 
+`virtual bool isPinLogicalOff()`
+> The counterpart of `isPinLogicalOn()` for readable code.
 
+***
 
-### COutputPinController
-> Output data control.
-> The input will be processed on a logical level, depending on the level mode. The state if the pin is **activ** depends on this mode.
+`virtual bool canSendInterrupts()`
+> Returns `true`, if the pin is able to raise interrupts when the level changes.
+> Used by higher classes like [CButton](Button).
 
-#### Sample
-```
+***
+
+## COutputPinController
+
+> Output control - on / off and PWM level.
+
+```cpp
 #include <OutputPinController.h>
 
-COutputPinController oIn1 = COutputPinController();   
-COutputPinController oIn2 = COutputPinController(2,true);   
+COutputPinController oOut1;                   // call setup() later
+COutputPinController oOut2(D4, false);        // active low (i.e. built-in LED of the ESP8266)
 ```
 
-#### Constructor(s)
-`CInputPinController()`
-> Creates the instance with defaults. You have to call setup(...) later to initialize the pin
+> [!IMPORTANT]
+> For **output** pins the flag `bLowLevelIsOn` works **inverted** to its name (kept for compatibility with existing projects):
+> - `bLowLevelIsOn = true`: ON writes HIGH, OFF writes LOW - active high (LED from GPIO to GND, common cathode RGB LED)
+> - `bLowLevelIsOn = false` (default): ON writes LOW, OFF writes HIGH - active low (LED from VCC to GPIO, common anode RGB LED, ESP8266 built-in LED)
+>
+> PWM levels follow the same rule. Input pins use the flag as named.
 
-`CInputPinController(int nPin, bool bLowLevelIsOn = false)`
+### Constructors
+
+`COutputPinController()`
+> Creates an unconfigured instance. You have to call `setup(...)` later.
+
+`COutputPinController(int nPin, bool bLowLevelIsOn = false)`
 > Creates the instance and initializes the pin immediately.
 
-|argument|type|description
-|-- |-- |--
-|nPin | int| Number of the pin
-|bLowLevelIsOn | bool | If true, low level will be handled as logical ON
+| Argument | Type | Description |
+| --- | --- | --- |
+| nPin | int | Number of the pin |
+| bLowLevelIsOn | bool | `true` = active HIGH, `false` = active LOW (inverted - see above) |
 
+### Members
 
-#### Members
-##
-`void setup(int nPin, bool bLowLevelIsOn = false)`
+`virtual void setup(int nPin, bool bLowLevelIsOn = false)`
+> Initializes the controller - needed after the default constructor, can be called at runtime to reconfigure.
 
-If you used the default constructor without parameters, you have to call this member function to initialize the controller in the setup. It can also be called after the constructor with parameters or at runtime to reconfigure the I/O pin.
-If you are reconfiguring the object to reflect to another pin, the first pin defined will be in the state "as is" and will not be "deinitialized".
+***
 
-|argument|type|description
-|-- |-- |--
-|nPin | int| Number of the pin
-|bLowLevelIsOn | bool | If true, low level will be handled as logical ON
+`virtual bool isOn()`
+> Returns the logical state of the pin (ON = `true`, OFF = `false`).
 
-##
-`bool isOn()`
+***
 
-> Queries the logical status of the pin..
+`virtual void switchOn()`
+> Switches the pin to logical ON with the current output level (see `setOutputLevelInPercent()`).
 
-Result will be the state (ON == true, or OFF == false)
+***
 
-##
-`void switchOn()`
+`virtual void switchOff()`
+> Switches the pin to logical OFF.
 
-> switch the pin to logical ON. Depending of level mode, this can be high or low.
+***
 
-##
-`void switchOff()`
+`virtual bool toggleSwitch()`
+> Switches the pin to the logical opposite. Returns the new state (ON = `true`).
 
-> switch the pin to logical OFF. Depending of level mode, this can be high or low.
+***
 
-##
-`bool toggleSwitch()`
+`virtual void setOutputLevelInPercent(int nLevelInPercent = 100)`
+> Sets the output level for the ON state in percent, using PWM for levels below 100.
+> Values out of range are corrected to 0 or 100. If the pin is on, the new level is applied immediately.
+> PWM only works with pins supporting it.
 
-> switch the pin to the logical opposite. If it is currently "logical OFF", the new state will be "logical ON".
+***
 
-Result will be the new state (ON == true, or OFF == false). 
+`virtual int getOutputLevelInPercent()`
+> Returns the output level set by `setOutputLevelInPercent()` (cached value - a direct change of the pin is not reflected).
 
-@see also `isOn()`
+### Constants
 
-##
-`setOutputLevelInPercent(int nLevelInPercent = 100)`
-
-> Will set the Output Level to the requested percent by using the PWM for pins supporting this feature.
-> This will only work with pins, supporting the feature (PWM)
-
-|argument|type|description
-|-- |-- |--
-|nLevelInPercent | int| A number between 0 and 100. If the number is out of this range, it will be corrected to the next boundary, either 0 or 100.
-
-##
-`int getOutputLevelInPercent()`
-
-> Will get the current Output Level, requested by the last call to setOutputLevelInPercent(xx).
-> The value is the internal cached value. If you change the value of the pin directly, it will NOT be reflected here correctly.
-
-|argument|type|description
-|-- |-- |--
-|nLevelInPercent | int| A number between 0 and 100. If the number is out of this range, it will be corrected to the next boundary, either 0 or 100.
-
-Result will be the current level in percent between 0 and 100.
-
-
-
-
-
-
-
+| Define | Value |
+| --- | --- |
+| `DEVICE_STATE_UNKNOWN` | -1 |
+| `DEVICE_STATE_ACTIVE` | 1 |
+| `DEVICE_STATE_INACTIVE` | 0 |
