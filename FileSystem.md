@@ -10,7 +10,28 @@ CFS oFS;
 if(oFS.fileExists("/config.json")) { ... }
 ```
 
-> Do not store file names in `F("")` macros - LittleFS throws an exception.
+## Flash strings (F("") macros)
+
+LittleFS can not read file names stored in flash - a flash string passed directly to LittleFS throws an exception.
+Therefore every function of `CFS` with a file name or path offers an overload for `const __FlashStringHelper *`.
+It copies the name into RAM and calls the normal version. `saveToFile()` also accepts the **text** as flash string.
+
+```cpp
+CFS oFS;
+if(oFS.fileExists(F("/config.json"))) { ... }
+oFS.saveToFile(F("/info.txt"), F("Created by MyDevice"));
+oFS.loadJsonContentFromFile(F("/default.json"), oDoc);
+```
+
+| Function | Flash overloads |
+| --- | --- |
+| `fileExists`, `deleteFile`, `deleteAllFilesOnPath`, `getFileSize` | file name / path |
+| `loadFileToBuffer`, `loadFileToString`, `loadJsonContentFromFile`, `saveJsonContentToFile` | file name |
+| `saveToFile` | file name, text, or both |
+| `getFileList` | path |
+
+> Pass `nullptr` only with an explicit type (i.e. `(const char *) nullptr`) - a plain `nullptr` is ambiguous
+> between the RAM and the flash overload.
 
 ## Constructor
 
@@ -60,7 +81,7 @@ if(oFS.fileExists("/config.json")) { ... }
 
 `size_t getFileSize(const char *pszFileName)`
 `size_t getFileSize(String &strFileName)`
-> Size of the file in bytes, `0` if it can not be read.
+> Size of the file in bytes, `(size_t) -1` if the file does not exist or can not be opened.
 
 ***
 
@@ -92,8 +113,39 @@ if(oFS.fileExists("/config.json")) { ... }
 
 ### Saving files
 
+All save functions write the data into a temporary file (`<name>.tmp`) first, which replaces the target afterwards.
+The old file stays intact until the new one is completely written - a reset or a full file system during the
+write does not destroy it. On error the temporary file is removed and an error is logged.
+
+`bool saveToFile(const char *pszFileName, const uint8_t *pData, size_t nDataLen)`
+> Writes a byte array to the file. Returns `true`, if all bytes were written.
+
+| Argument | Type | Description |
+| --- | --- | --- |
+| pszFileName | const char * | File path (no `F()` macro) |
+| pData | const uint8_t * | Data to write. May be `nullptr` if `nDataLen` is `0` - creates an empty file. |
+| nDataLen | size_t | Number of bytes to write |
+
+`bool saveToFile(const char *pszFileName, const char *pszData)`
+> Writes a zero terminated text (without the terminator). `nullptr` creates an empty file.
+
+`bool saveToFile(const char *pszFileName, const String &strData)`
+> Writes a String.
+
+`bool saveToFile(const char *pszFileName, const __FlashStringHelper *pszData)`
+> Writes a text stored in flash (`F("")`). All `saveToFile()` variants also accept the file name as `F("")`.
+
 `bool saveJsonContentToFile(const char *pszFileName, JsonNode &oDoc)`
 > Serializes the JSON node and writes it to the file. Returns `true` on success.
+
+```cpp
+CFS oFS;
+oFS.saveToFile("/notes.txt", "Hello device");
+oFS.saveToFile("/name.txt", Appl.getDeviceName());
+
+uint8_t tCalib[4] = { 0x12, 0x34, 0x56, 0x78 };
+oFS.saveToFile("/calib.bin", tCalib, sizeof(tCalib));
+```
 
 ***
 
